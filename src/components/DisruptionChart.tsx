@@ -21,7 +21,7 @@ interface DisruptionChartProps {
 const DisruptionChart = ({
   data,
   disruptionQuarter,
-  disruptionLabel = "Disruption point (Mar 2024)",
+  disruptionLabel = "Predicted disruption (Q3 2026)",
   height = 260,
 }: DisruptionChartProps) => {
   const yDomain = useMemo(() => {

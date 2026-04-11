@@ -96,6 +96,25 @@ class Alert(BaseModel):
     chartData: list[ChartDataPoint]
 
 
+# --- Scenario analysis types (orchestration step 1) ---
+
+class ScenarioRiskCategory(BaseModel):
+    id: str
+    label: str
+
+
+class Scenario(BaseModel):
+    disruptionType: str
+    disruptionQuarter: str
+    severity: str
+    predictedImpactPct: int
+    timeframe: str
+    rootCause: str
+    riskCategories: list[ScenarioRiskCategory]
+    recoveryQuarter: str
+    keySignals: list[str]
+
+
 # --- Composite response types ---
 
 class DashboardResponse(BaseModel):

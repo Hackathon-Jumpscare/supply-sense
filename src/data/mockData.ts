@@ -40,94 +40,98 @@ export interface ActionItemData {
 
 export const dashboardTitle = "Rio Tinto — alumina export monitor";
 export const dashboardSubtitle =
-  "Historical replay: Q1 2020 – Q4 2024 · Queensland operations";
+  "Historical: Q1 2022 – Q1 2026 · Predicted: Q2 2026 – Q4 2027 · Queensland operations";
 
 export const metricsData: MetricCardData[] = [
   {
-    label: "PEAK PRODUCTION",
-    value: "2.0M t",
-    delta: "Q1 2024 (pre-disruption)",
+    label: "CURRENT PRODUCTION",
+    value: "2.1M t",
+    delta: "Q1 2026 (latest)",
     deltaType: "neutral",
   },
   {
-    label: "DISRUPTION DROP",
-    value: "1.7M t",
-    delta: "▼ 10% Q2 2024",
+    label: "PREDICTED DROP",
+    value: "1.8M t",
+    delta: "▼ 14% Q3 2026",
     deltaType: "negative",
   },
   {
-    label: "GUIDANCE CUT",
-    value: "−0.6M t",
-    delta: "FY2024 revised down",
+    label: "PREDICTED SHORTFALL",
+    value: "−0.9M t",
+    delta: "FY2026 forecast",
     deltaType: "negative",
   },
   {
-    label: "DISRUPTION EVENT",
-    value: "Mar 2024",
-    delta: "QLD gas pipeline fire",
+    label: "PREDICTED DISRUPTION",
+    value: "Q3 2026",
+    delta: "Cyclone season risk",
     deltaType: "neutral",
     valueSize: "small",
   },
 ];
 
 export const quarterlyChartData: QuarterlyDataPoint[] = [
-  { quarter: "Q1 20", normal: 1.8, disrupted: null },
-  { quarter: "Q2 20", normal: 1.9, disrupted: null },
-  { quarter: "Q3 20", normal: 1.8, disrupted: null },
-  { quarter: "Q4 20", normal: 1.9, disrupted: null },
-  { quarter: "Q1 21", normal: 1.9, disrupted: null },
-  { quarter: "Q2 21", normal: 1.8, disrupted: null },
-  { quarter: "Q3 21", normal: 1.9, disrupted: null },
-  { quarter: "Q4 21", normal: 1.8, disrupted: null },
-  { quarter: "Q1 22", normal: 1.9, disrupted: null },
-  { quarter: "Q2 22", normal: 1.8, disrupted: null },
-  { quarter: "Q3 22", normal: 1.7, disrupted: null },
-  { quarter: "Q4 22", normal: 1.9, disrupted: null },
-  { quarter: "Q1 23", normal: 1.9, disrupted: null },
-  { quarter: "Q2 23", normal: 1.9, disrupted: null },
-  { quarter: "Q3 23", normal: 1.8, disrupted: null },
-  { quarter: "Q4 23", normal: 1.9, disrupted: null },
-  { quarter: "Q1 24", normal: 2.0, disrupted: 2.0 },
-  { quarter: "Q2 24", normal: null, disrupted: 1.7 },
-  { quarter: "Q3 24", normal: null, disrupted: 1.8 },
-  { quarter: "Q4 24", normal: null, disrupted: 1.9 },
+  { quarter: "Q1 '22", normal: 1.8, disrupted: null },
+  { quarter: "Q2 '22", normal: 1.8, disrupted: null },
+  { quarter: "Q3 '22", normal: 1.7, disrupted: null },
+  { quarter: "Q4 '22", normal: 1.9, disrupted: null },
+  { quarter: "Q1 '23", normal: 1.9, disrupted: null },
+  { quarter: "Q2 '23", normal: 1.9, disrupted: null },
+  { quarter: "Q3 '23", normal: 1.8, disrupted: null },
+  { quarter: "Q4 '23", normal: 1.9, disrupted: null },
+  { quarter: "Q1 '24", normal: 2.0, disrupted: null },
+  { quarter: "Q2 '24", normal: 1.9, disrupted: null },
+  { quarter: "Q3 '24", normal: 1.8, disrupted: null },
+  { quarter: "Q4 '24", normal: 1.9, disrupted: null },
+  { quarter: "Q1 '25", normal: 2.0, disrupted: null },
+  { quarter: "Q2 '25", normal: 2.0, disrupted: null },
+  { quarter: "Q3 '25", normal: 1.9, disrupted: null },
+  { quarter: "Q4 '25", normal: 2.0, disrupted: null },
+  { quarter: "Q1 '26", normal: 2.1, disrupted: null },
+  { quarter: "Q2 '26", normal: 2.1, disrupted: 2.1 },
+  { quarter: "Q3 '26", normal: null, disrupted: 1.8 },
+  { quarter: "Q4 '26", normal: null, disrupted: 1.7 },
+  { quarter: "Q1 '27", normal: null, disrupted: 1.8 },
+  { quarter: "Q2 '27", normal: null, disrupted: 1.9 },
+  { quarter: "Q3 '27", normal: null, disrupted: 1.9 },
+  { quarter: "Q4 '27", normal: null, disrupted: 2.0 },
 ];
 
-export const disruptionQuarter = "Q1 24";
+export const disruptionQuarter = "Q2 '26";
 
 export const timelineEvents: TimelineEvent[] = [
   {
-    date: "March 2024",
+    date: "April 2026",
     headline:
-      "Queensland gas pipeline damaged by fire, restricting gas supply to Gladstone operations",
-    tagLabel: "Infrastructure",
+      "Bureau of Meteorology issues La Niña watch — above-average rainfall forecast for central Queensland through Q3 2026",
+    tagLabel: "Weather advisory",
+    tagVariant: "market",
+  },
+  {
+    date: "June 2026 (predicted)",
+    headline:
+      "Heavy flooding cuts rail access to Gladstone port — bauxite stockpile at Yarwun estimated at 3 weeks of feed",
+    tagLabel: "Supply chain",
     tagVariant: "infra",
   },
   {
-    date: "May 2024",
+    date: "August 2026 (predicted)",
     headline:
-      "Rio Tinto declares force majeure on third-party alumina sales — Yarwun and QAL operating at reduced capacity",
+      "Rio Tinto declares force majeure on third-party alumina sales — Yarwun operating at ~65% capacity; QAL unaffected but spot market tightens",
     tagLabel: "Force majeure",
     tagVariant: "infra",
   },
   {
-    date: "July 2024",
+    date: "November 2026 (predicted)",
     headline:
-      "Full-year alumina guidance cut from 7.6–7.9 Mt to 7.0–7.3 Mt — global alumina prices spike to record highs",
-    tagLabel: "Market impact",
-    tagVariant: "market",
-  },
-  {
-    date: "Late 2024",
-    headline:
-      "Gas supply restored — operations return to normal; force majeure lifted",
-    tagLabel: "Resolution",
+      "Rail corridor restored; production ramp-up begins — full capacity expected by Q1 2027",
+    tagLabel: "Recovery",
     tagVariant: "resolution",
   },
 ];
 
-export const overallRiskScore = 74;
-export const overallRiskLabel = "High disruption risk · Q2 2024";
+export const overallRiskScore = 68;
+export const overallRiskLabel = "Predicted disruption risk · Q3 2026";
 
 export const riskBars: RiskBarData[] = [
   {
@@ -278,16 +282,16 @@ export const alerts: Alert[] = [
       { country: "UAE", reliability: 85, leadTime: "22 days", notes: "EGA (Emirates Global Aluminium) — strategic buyer relationship" },
       { country: "Brazil", reliability: 82, leadTime: "35 days", notes: "Alunorte — large-scale producer, competitive pricing" },
     ],
-    chartData: (() => {
-      const data: ChartDataPoint[] = [];
-      const quarters = ["Q4 23", "Q1 24", "Q2 24", "Q3 24", "Q4 24"];
-      const hist = [1.9, 2.0, 1.7];
-      hist.forEach((v, i) => data.push({ date: quarters[i], historical: v, predicted: null }));
-      data[2] = { date: quarters[2], historical: 1.7, predicted: 1.7 };
-      data.push({ date: quarters[3], historical: null, predicted: 1.8 });
-      data.push({ date: quarters[4], historical: null, predicted: 1.9 });
-      return data;
-    })(),
+    chartData: [
+      { date: "Q3 '25", historical: 1.9, predicted: null },
+      { date: "Q4 '25", historical: 2.0, predicted: null },
+      { date: "Q1 '26", historical: 2.1, predicted: 2.1 },
+      { date: "Q2 '26", historical: null, predicted: 1.8 },
+      { date: "Q3 '26", historical: null, predicted: 1.7 },
+      { date: "Q4 '26", historical: null, predicted: 1.8 },
+      { date: "Q1 '27", historical: null, predicted: 1.9 },
+      { date: "Q2 '27", historical: null, predicted: 2.0 },
+    ],
   },
   {
     id: "buyer-exposure",
@@ -341,16 +345,16 @@ export const alerts: Alert[] = [
       { country: "South Africa", reliability: 76, leadTime: "14 days", notes: "Hulamin — key buyer, at-risk for 60kt" },
       { country: "Qatar", reliability: 80, leadTime: "18 days", notes: "Qatalum — at-risk for 60kt" },
     ],
-    chartData: (() => {
-      const data: ChartDataPoint[] = [];
-      const quarters = ["Q4 23", "Q1 24", "Q2 24", "Q3 24", "Q4 24"];
-      const hist = [0.5, 0.5, 0.35];
-      hist.forEach((v, i) => data.push({ date: quarters[i], historical: v, predicted: null }));
-      data[2] = { date: quarters[2], historical: 0.35, predicted: 0.35 };
-      data.push({ date: quarters[3], historical: null, predicted: 0.42 });
-      data.push({ date: quarters[4], historical: null, predicted: 0.5 });
-      return data;
-    })(),
+    chartData: [
+      { date: "Q3 '25", historical: 0.48, predicted: null },
+      { date: "Q4 '25", historical: 0.50, predicted: null },
+      { date: "Q1 '26", historical: 0.52, predicted: 0.52 },
+      { date: "Q2 '26", historical: null, predicted: 0.36 },
+      { date: "Q3 '26", historical: null, predicted: 0.38 },
+      { date: "Q4 '26", historical: null, predicted: 0.42 },
+      { date: "Q1 '27", historical: null, predicted: 0.48 },
+      { date: "Q2 '27", historical: null, predicted: 0.50 },
+    ],
   },
   {
     id: "price-volatility",
@@ -404,15 +408,15 @@ export const alerts: Alert[] = [
       { country: "China", reliability: 90, leadTime: "12 days", notes: "Largest alumina buyer — price-sensitive market" },
       { country: "India", reliability: 83, leadTime: "15 days", notes: "Hindalco/Nalco — growing demand, competitive spot rates" },
     ],
-    chartData: (() => {
-      const data: ChartDataPoint[] = [];
-      const quarters = ["Q4 23", "Q1 24", "Q2 24", "Q3 24", "Q4 24"];
-      const hist = [380, 390, 520];
-      hist.forEach((v, i) => data.push({ date: quarters[i], historical: v, predicted: null }));
-      data[2] = { date: quarters[2], historical: 520, predicted: 520 };
-      data.push({ date: quarters[3], historical: null, predicted: 470 });
-      data.push({ date: quarters[4], historical: null, predicted: 410 });
-      return data;
-    })(),
+    chartData: [
+      { date: "Q3 '25", historical: 440, predicted: null },
+      { date: "Q4 '25", historical: 460, predicted: null },
+      { date: "Q1 '26", historical: 480, predicted: 480 },
+      { date: "Q2 '26", historical: null, predicted: 540 },
+      { date: "Q3 '26", historical: null, predicted: 550 },
+      { date: "Q4 '26", historical: null, predicted: 520 },
+      { date: "Q1 '27", historical: null, predicted: 480 },
+      { date: "Q2 '27", historical: null, predicted: 460 },
+    ],
   },
 ];

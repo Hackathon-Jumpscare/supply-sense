@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import UPLOAD_DIR, CACHE_DIR
 from cache import get_cached, save_cache, get_latest_cache
 from llm_client import call_llm
-from models import DashboardResponse
+from models import DashboardResponse, Scenario
 from routers import upload, dashboard, alerts, analysis
 
 logging.basicConfig(level=logging.INFO)
@@ -37,19 +37,14 @@ def _repair_json(text: str) -> dict:
     """Attempt to fix common LLM JSON output issues."""
     import re
 
-    # Remove any text before the first { or after the last }
     start = text.find("{")
     end = text.rfind("}")
     if start != -1 and end != -1 and start < end:
         text = text[start : end + 1]
 
-    # Fix trailing commas before } or ]
     text = re.sub(r",\s*([}\]])", r"\1", text)
-
-    # Fix single quotes to double quotes
     text = text.replace("'", '"')
 
-    # Try again
     try:
         return json.loads(text)
     except json.JSONDecodeError as e:
@@ -57,8 +52,96 @@ def _repair_json(text: str) -> dict:
         raise
 
 
-async def start_analysis(csv_text: str, csv_hash: str) -> None:
-    """Run LLM analysis in the background, update state when done."""
+def _strip_fences(text: str) -> str:
+    """Strip markdown code fences from LLM output."""
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else text[3:]
+    if text.endswith("```"):
+        text = text[:-3]
+    return text.strip()
+
+
+async def _call_and_parse(system_prompt: str, user_prompt: str) -> tuple[dict, str]:
+    """Call LLM, strip fences, parse JSON. Returns (data, source)."""
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+    reply, source = await call_llm(messages)
+    text = _strip_fences(reply)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        logger.warning("Invalid JSON from %s, attempting repair", source)
+        data = _repair_json(text)
+    return data, source
+
+
+async def _orchestrated_analysis(csv_text: str, csv_hash: str) -> None:
+    """3-step orchestrated analysis: scenario → parallel sections → assemble."""
+    from prompts import (
+        SCENARIO_SYSTEM_PROMPT, build_scenario_prompt,
+        DASHBOARD_SYSTEM_PROMPT, build_dashboard_prompt,
+        RISK_SYSTEM_PROMPT, build_risk_prompt,
+        ALERTS_SYSTEM_PROMPT, build_alerts_prompt,
+    )
+
+    # Step 1: Analyze disruption scenario
+    logger.info("Step 1/3: Analysing disruption scenario...")
+    scenario_data, source = await _call_and_parse(
+        SCENARIO_SYSTEM_PROMPT, build_scenario_prompt(csv_text)
+    )
+    scenario = Scenario(**scenario_data)
+    app_state["source"] = source
+    logger.info(
+        "Scenario identified: %s in %s (%s, %d%% impact)",
+        scenario.disruptionType, scenario.disruptionQuarter,
+        scenario.severity, scenario.predictedImpactPct,
+    )
+
+    scenario_dict = scenario.model_dump()
+
+    # Step 2: Generate sections in parallel
+    logger.info("Step 2/3: Generating dashboard, risk, and alerts in parallel...")
+    results = await asyncio.gather(
+        _call_and_parse(DASHBOARD_SYSTEM_PROMPT, build_dashboard_prompt(csv_text, scenario_dict)),
+        _call_and_parse(RISK_SYSTEM_PROMPT, build_risk_prompt(scenario_dict)),
+        _call_and_parse(ALERTS_SYSTEM_PROMPT, build_alerts_prompt(csv_text, scenario_dict)),
+        return_exceptions=True,
+    )
+
+    for i, r in enumerate(results):
+        if isinstance(r, Exception):
+            raise r
+
+    (dashboard_data, _), (risk_data, _), (alerts_data, _) = results
+
+    # Step 3: Assemble into final dashboard
+    logger.info("Step 3/3: Assembling dashboard...")
+    assembled = {
+        "title": dashboard_data.get("title", ""),
+        "subtitle": dashboard_data.get("subtitle", ""),
+        "metrics": dashboard_data.get("metrics", []),
+        "quarterlyChart": dashboard_data.get("quarterlyChart", {}),
+        "timeline": dashboard_data.get("timeline", []),
+        "risk": risk_data.get("risk", {}),
+        "actions": risk_data.get("actions", []),
+        "alerts": alerts_data.get("alerts", []),
+    }
+
+    validated = DashboardResponse(**assembled)
+    data_dict = validated.model_dump()
+
+    save_cache(csv_hash, data_dict)
+    app_state["dashboard_data"] = data_dict
+    app_state["status"] = "ready"
+    app_state["error"] = None
+    logger.info("Orchestrated analysis complete (source=%s, hash=%s)", source, csv_hash[:12])
+
+
+async def _legacy_analysis(csv_text: str, csv_hash: str) -> None:
+    """Single-call fallback analysis."""
     from prompts import SYSTEM_PROMPT, build_user_prompt
 
     messages = [
@@ -66,71 +149,68 @@ async def start_analysis(csv_text: str, csv_hash: str) -> None:
         {"role": "user", "content": build_user_prompt(csv_text)},
     ]
 
+    reply, source = await call_llm(messages)
+    app_state["source"] = source
+    text = _strip_fences(reply)
+
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        logger.warning("LLM returned invalid JSON, attempting repair")
+        data = _repair_json(text)
+
+    validated = DashboardResponse(**data)
+    data_dict = validated.model_dump()
+
+    save_cache(csv_hash, data_dict)
+    app_state["dashboard_data"] = data_dict
+    app_state["status"] = "ready"
+    app_state["error"] = None
+    logger.info("Legacy analysis complete (source=%s, hash=%s)", source, csv_hash[:12])
+
+
+async def start_analysis(csv_text: str, csv_hash: str) -> None:
+    """Run LLM analysis in the background, update state when done."""
     try:
         app_state["status"] = "processing"
-        reply, source = await call_llm(messages)
-        app_state["source"] = source
 
-        # Strip markdown fences if LLM wraps them
-        text = reply.strip()
-        if text.startswith("```"):
-            text = text.split("\n", 1)[1] if "\n" in text else text[3:]
-        if text.endswith("```"):
-            text = text[:-3]
-        text = text.strip()
-
-        # Try direct parse first, then repair
         try:
-            data = json.loads(text)
-        except json.JSONDecodeError:
-            logger.warning("LLM returned invalid JSON, attempting repair")
-            data = _repair_json(text)
-
-        # Validate with Pydantic
-        validated = DashboardResponse(**data)
-        data_dict = validated.model_dump()
-
-        # Save to cache
-        save_cache(csv_hash, data_dict)
-
-        # Update state
-        app_state["dashboard_data"] = data_dict
-        app_state["status"] = "ready"
-        app_state["error"] = None
-        logger.info("Analysis complete (source=%s, hash=%s)", source, csv_hash[:12])
+            await _orchestrated_analysis(csv_text, csv_hash)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            logger.warning("Orchestrated analysis failed, falling back to legacy: %s", e)
+            try:
+                await _legacy_analysis(csv_text, csv_hash)
+            except asyncio.CancelledError:
+                raise
+            except Exception as e2:
+                debug_path = Path(CACHE_DIR) / "_last_llm_output.txt"
+                debug_path.write_text(str(e2), encoding="utf-8")
+                logger.error("Debug info saved to %s", debug_path)
+                logger.exception("Legacy analysis also failed")
+                app_state["status"] = "error"
+                app_state["error"] = str(e2)
+                fallback = get_latest_cache()
+                if fallback:
+                    app_state["dashboard_data"] = fallback
+                    app_state["status"] = "ready"
+                    app_state["error"] = None
+                    logger.info("Serving fallback cache")
 
     except asyncio.CancelledError:
         logger.info("Analysis cancelled (server shutting down)")
         raise
-    except Exception as e:
-        # Save raw LLM output for debugging
-        debug_path = Path(CACHE_DIR) / "_last_llm_output.txt"
-        debug_path.write_text(text, encoding="utf-8")
-        logger.error("Raw LLM output saved to %s", debug_path)
-        logger.exception("Analysis failed")
-        app_state["status"] = "error"
-        app_state["error"] = str(e)
-        # Try to serve last cache as fallback
-        fallback = get_latest_cache()
-        if fallback:
-            app_state["dashboard_data"] = fallback
-            app_state["status"] = "ready"
-            app_state["error"] = None
-            logger.info("Serving fallback cache")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Try to load the most recent cache on startup
     fallback = get_latest_cache()
     if fallback:
         app_state["dashboard_data"] = fallback
         app_state["status"] = "ready"
-        hash_key = Path(fallback.get("_cache_path", "")).stem.replace("analysis_", "") if "_cache_path" in fallback else None
-        # We don't know the hash from cache content alone — that's fine
         logger.info("Loaded cached dashboard data on startup")
     yield
-    # Cancel any in-flight analysis on shutdown
     global _analysis_task
     if _analysis_task and not _analysis_task.done():
         _analysis_task.cancel()
@@ -138,7 +218,10 @@ async def lifespan(app: FastAPI):
             await _analysis_task
         except asyncio.CancelledError:
             pass
-        logger.info("Cancelled in-flight analysis") = FastAPI(title="SupplySense API", lifespan=lifespan)
+        logger.info("Cancelled in-flight analysis")
+
+
+app = FastAPI(title="SupplySense API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

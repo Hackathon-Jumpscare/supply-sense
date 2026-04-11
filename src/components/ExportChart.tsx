@@ -7,7 +7,6 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  ReferenceLine,
   Legend,
 } from "recharts";
 import { ChartDataPoint } from "@/types/api";
@@ -18,12 +17,47 @@ interface ExportChartProps {
   title?: string;
 }
 
+function ensureOverlap(data: ChartDataPoint[]): ChartDataPoint[] {
+  const lastHistIdx = data.reduce(
+    (best, d, i) => (d.historical !== null ? i : best),
+    -1,
+  );
+  const firstPredIdx = data.findIndex(
+    (d, i) => d.predicted !== null && i > lastHistIdx,
+  );
+
+  if (
+    lastHistIdx < 0 ||
+    firstPredIdx < 0
+  ) {
+    return data;
+  }
+
+  const result = [...data];
+
+  if (result[lastHistIdx].predicted === null) {
+    const nextPred = result[firstPredIdx]?.predicted ?? result[lastHistIdx].historical;
+    result[lastHistIdx] = {
+      ...result[lastHistIdx],
+      predicted: nextPred,
+    };
+  }
+
+  if (result[firstPredIdx].historical === null) {
+    result[firstPredIdx] = {
+      ...result[firstPredIdx],
+      historical: result[lastHistIdx].historical,
+    };
+  }
+
+  return result;
+}
+
 const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
-  const todayIndex = data.findIndex((d) => d.date.includes("Today"));
-  const todayLabel = todayIndex >= 0 ? data[todayIndex].date : undefined;
+  const chartData = useMemo(() => ensureOverlap(data), [data]);
 
   const yDomain = useMemo(() => {
-    const values = data.flatMap((d) =>
+    const values = chartData.flatMap((d) =>
       [d.historical, d.predicted].filter((v): v is number => v !== null)
     );
     const dataMin = Math.min(...values);
@@ -33,7 +67,7 @@ const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
       Math.floor((dataMin - range * 0.15) * 10) / 10,
       Math.ceil((dataMax + range * 0.15) * 10) / 10,
     ];
-  }, [data]);
+  }, [chartData]);
 
   return (
     <div className="bg-card border border-border rounded-lg p-6">
@@ -42,7 +76,7 @@ const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
       )}
       <ResponsiveContainer width="100%" height={height}>
         <LineChart
-          data={data}
+          data={chartData}
           margin={{ top: 45, right: 45, left: 20, bottom: 15 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--secondary))" />
@@ -72,19 +106,6 @@ const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
             }}
           />
           <Legend />
-          {todayLabel && (
-            <ReferenceLine
-              x={todayLabel}
-              stroke="hsl(var(--muted-foreground))"
-              strokeDasharray="4 4"
-              label={{
-                value: "Today",
-                position: "top",
-                fill: "hsl(var(--muted-foreground))",
-                fontSize: 12,
-              }}
-            />
-          )}
           <Line
             type="monotone"
             dataKey="historical"
@@ -99,7 +120,7 @@ const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
             dataKey="predicted"
             stroke="hsl(var(--destructive))"
             strokeWidth={2.5}
-            strokeDasharray="0"
+            strokeDasharray="6 3"
             dot={{ fill: "hsl(var(--destructive))", r: 3 }}
             name="Predicted"
             connectNulls={false}
