@@ -1,0 +1,262 @@
+
+<h2 class="sr-only">Rio Tinto alumina export dashboard showing quarterly production volumes from 2020 to 2024, with the March 2024 Queensland gas pipeline disruption marked as a key event.</h2>
+
+<style>
+  .dash { font-family: var(--font-sans); padding: 1rem 0; }
+  .dash-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1rem; }
+  .dash-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .dash-sub { font-size: 13px; color: var(--color-text-secondary); }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .metric-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; letter-spacing: 0.04em; }
+  .metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .metric-delta { font-size: 12px; margin-top: 2px; }
+  .delta-neg { color: #A32D2D; }
+  .delta-pos { color: #3B6D11; }
+  .chart-area { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .chart-legend { display: flex; gap: 20px; margin-bottom: 12px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .bottom-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .panel { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+  .panel-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.05em; margin-bottom: 12px; }
+  .news-item { padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .news-date { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 3px; }
+  .news-headline { font-size: 13px; color: var(--color-text-primary); line-height: 1.4; margin-bottom: 3px; }
+  .news-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: var(--border-radius-md); }
+  .tag-geo { background: #FAECE7; color: #993C1D; }
+  .tag-infra { background: #FAEEDA; color: #854F0B; }
+  .tag-market { background: #E6F1FB; color: #185FA5; }
+  .risk-score { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .risk-bar-wrap { flex: 1; height: 8px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+  .risk-bar { height: 100%; border-radius: 4px; }
+  .risk-label { font-size: 12px; color: var(--color-text-secondary); min-width: 80px; }
+  .risk-val { font-size: 12px; font-weight: 500; min-width: 36px; text-align: right; }
+  .action-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start; }
+  .action-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .action-num { width: 22px; height: 22px; border-radius: 50%; background: var(--color-background-secondary); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); flex-shrink: 0; margin-top: 1px; }
+  .action-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.4; }
+  .action-meta { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .disruption-badge { display: inline-flex; align-items: center; gap: 4px; background: #FCEBEB; color: #A32D2D; font-size: 11px; padding: 3px 10px; border-radius: var(--border-radius-md); margin-bottom: 10px; }
+  .overall-risk { text-align: center; margin-bottom: 16px; padding: 12px; background: #FAECE7; border-radius: var(--border-radius-md); }
+  .risk-score-big { font-size: 32px; font-weight: 500; color: #993C1D; }
+  .risk-score-label { font-size: 12px; color: #993C1D; margin-top: 2px; }
+</style>
+
+<div class="dash">
+  <div class="dash-header">
+    <span class="dash-title">Rio Tinto — alumina export monitor</span>
+    <span class="dash-sub">Historical replay: Q1 2020 – Q4 2024 · Queensland operations</span>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">PEAK PRODUCTION</div>
+      <div class="metric-value">2.0M t</div>
+      <div class="metric-delta" style="color: var(--color-text-tertiary)">Q1 2024 (pre-disruption)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">DISRUPTION DROP</div>
+      <div class="metric-value">1.7M t</div>
+      <div class="metric-delta delta-neg">▼ 10% Q2 2024</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">GUIDANCE CUT</div>
+      <div class="metric-value">−0.6M t</div>
+      <div class="metric-delta delta-neg">FY2024 revised down</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">DISRUPTION EVENT</div>
+      <div class="metric-value" style="font-size: 14px; padding-top: 4px;">Mar 2024</div>
+      <div class="metric-delta" style="color: var(--color-text-tertiary)">QLD gas pipeline fire</div>
+    </div>
+  </div>
+
+  <div class="chart-area">
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75;"></div>Normal operations</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E24B4A;"></div>Post-disruption</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#BA7517; width:10px; height:2px; border-radius:0;"></div>Disruption point (Mar 2024)</div>
+    </div>
+    <div style="position: relative; width: 100%; height: 260px;">
+      <canvas id="mainChart" role="img" aria-label="Line chart of Rio Tinto quarterly alumina production from Q1 2020 to Q4 2024, showing a drop in Q2 2024 due to Queensland gas pipeline disruption.">Alumina production data: steady around 1.8–2.0 Mt per quarter from 2020 to early 2024, then dropping to 1.7 Mt in Q2 2024 following the Queensland gas pipeline fire in March 2024.</canvas>
+    </div>
+  </div>
+
+  <div class="bottom-panels">
+    <div class="panel">
+      <div class="panel-title">DISRUPTION TIMELINE</div>
+      <div class="news-item">
+        <div class="news-date">March 2024</div>
+        <div class="news-headline">Queensland gas pipeline damaged by fire, restricting gas supply to Gladstone operations</div>
+        <span class="news-tag tag-infra">Infrastructure</span>
+      </div>
+      <div class="news-item">
+        <div class="news-date">May 2024</div>
+        <div class="news-headline">Rio Tinto declares force majeure on third-party alumina sales — Yarwun and QAL operating at reduced capacity</div>
+        <span class="news-tag tag-infra">Force majeure</span>
+      </div>
+      <div class="news-item">
+        <div class="news-date">July 2024</div>
+        <div class="news-headline">Full-year alumina guidance cut from 7.6–7.9 Mt to 7.0–7.3 Mt — global alumina prices spike to record highs</div>
+        <span class="news-tag tag-market">Market impact</span>
+      </div>
+      <div class="news-item">
+        <div class="news-date">Late 2024</div>
+        <div class="news-headline">Gas supply restored — operations return to normal; force majeure lifted</div>
+        <span class="news-tag tag-infra">Resolution</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">RISK ASSESSMENT &amp; ACTIONS</div>
+      <div class="overall-risk">
+        <div class="risk-score-big">74</div>
+        <div class="risk-score-label">High disruption risk · Q2 2024</div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div class="risk-score">
+          <span class="risk-label" style="font-size:11px;">Supply continuity</span>
+          <div class="risk-bar-wrap"><div class="risk-bar" style="width:85%; background:#E24B4A;"></div></div>
+          <span class="risk-val" style="color:#A32D2D;">85</span>
+        </div>
+        <div class="risk-score">
+          <span class="risk-label" style="font-size:11px;">Buyer exposure</span>
+          <div class="risk-bar-wrap"><div class="risk-bar" style="width:60%; background:#EF9F27;"></div></div>
+          <span class="risk-val" style="color:#854F0B;">60</span>
+        </div>
+        <div class="risk-score">
+          <span class="risk-label" style="font-size:11px;">Price volatility</span>
+          <div class="risk-bar-wrap"><div class="risk-bar" style="width:70%; background:#EF9F27;"></div></div>
+          <span class="risk-val" style="color:#854F0B;">70</span>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">1</div>
+        <div>
+          <div class="action-text">Activate alternative supply agreements with Canadian and Middle East smelters to cover Bahrain and UAE contracts</div>
+          <div class="action-meta">Estimated gap: ~200kt · Priority: critical</div>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">2</div>
+        <div>
+          <div class="action-text">Notify South Africa and Qatar buyers of potential 6–8 week delay — offer price concession to retain contracts</div>
+          <div class="action-meta">At-risk volume: ~120kt · Priority: high</div>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">3</div>
+        <div>
+          <div class="action-text">Monitor gas pipeline restoration timeline — reassess guidance monthly until full capacity restored</div>
+          <div class="action-meta">Timeline: Est. H2 2024 · Priority: ongoing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const labels = [
+  'Q1 20','Q2 20','Q3 20','Q4 20',
+  'Q1 21','Q2 21','Q3 21','Q4 21',
+  'Q1 22','Q2 22','Q3 22','Q4 22',
+  'Q1 23','Q2 23','Q3 23','Q4 23',
+  'Q1 24','Q2 24','Q3 24','Q4 24'
+];
+
+const normalData = [1.8,1.9,1.8,1.9, 1.9,1.8,1.9,1.8, 1.9,1.8,1.7,1.9, 1.9,1.9,1.8,1.9, 2.0,null,null,null];
+const disruptData = [null,null,null,null, null,null,null,null, null,null,null,null, null,null,null,null, 2.0,1.7,1.8,1.9];
+
+new Chart(document.getElementById('mainChart'), {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'Normal operations',
+        data: normalData,
+        borderColor: '#1D9E75',
+        backgroundColor: 'rgba(29,158,117,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: '#1D9E75',
+        tension: 0.3,
+        fill: true,
+        spanGaps: false
+      },
+      {
+        label: 'Post-disruption',
+        data: disruptData,
+        borderColor: '#E24B4A',
+        backgroundColor: 'rgba(226,75,74,0.07)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: '#E24B4A',
+        borderDash: [0],
+        tension: 0.3,
+        fill: true,
+        spanGaps: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.parsed.y !== null ? ctx.parsed.y.toFixed(1) + ' Mt alumina' : ''
+        }
+      },
+      annotation: {}
+    },
+    scales: {
+      x: {
+        ticks: { font: { size: 11 }, color: '#888780', autoSkip: false, maxRotation: 45 },
+        grid: { color: 'rgba(136,135,128,0.15)' }
+      },
+      y: {
+        min: 1.4,
+        max: 2.2,
+        ticks: {
+          font: { size: 11 },
+          color: '#888780',
+          callback: v => v.toFixed(1) + ' Mt'
+        },
+        grid: { color: 'rgba(136,135,128,0.15)' },
+        title: { display: true, text: 'Alumina production (Mt)', font: { size: 11 }, color: '#888780' }
+      }
+    }
+  }
+});
+
+const chart = Chart.getChart('mainChart');
+const originalDraw = chart.draw.bind(chart);
+chart.draw = function() {
+  originalDraw();
+  const ctx = chart.ctx;
+  const xScale = chart.scales.x;
+  const yScale = chart.scales.y;
+  const x = xScale.getPixelForValue(16);
+  ctx.save();
+  ctx.beginPath();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = '#BA7517';
+  ctx.lineWidth = 1.5;
+  ctx.moveTo(x, yScale.top);
+  ctx.lineTo(x, yScale.bottom);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#BA7517';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('Mar 2024 disruption', x + 6, yScale.top + 14);
+  ctx.restore();
+};
+chart.draw();
+</script>
