@@ -52,7 +52,7 @@ export const metricsData: MetricCardData[] = [
   {
     label: "PREDICTED DROP",
     value: "1.8M t",
-    delta: "▼ 14% Q3 2026",
+    delta: "▼ 14% Q2 2026",
     deltaType: "negative",
   },
   {
@@ -63,7 +63,7 @@ export const metricsData: MetricCardData[] = [
   },
   {
     label: "PREDICTED DISRUPTION",
-    value: "Q3 2026",
+    value: "Q2 2026",
     delta: "Cyclone season risk",
     deltaType: "neutral",
     valueSize: "small",
@@ -87,17 +87,17 @@ export const quarterlyChartData: QuarterlyDataPoint[] = [
   { quarter: "Q2 '25", normal: 2.0, disrupted: null },
   { quarter: "Q3 '25", normal: 1.9, disrupted: null },
   { quarter: "Q4 '25", normal: 2.0, disrupted: null },
-  { quarter: "Q1 '26", normal: 2.1, disrupted: null },
-  { quarter: "Q2 '26", normal: 2.1, disrupted: 2.1 },
-  { quarter: "Q3 '26", normal: null, disrupted: 1.8 },
-  { quarter: "Q4 '26", normal: null, disrupted: 1.7 },
-  { quarter: "Q1 '27", normal: null, disrupted: 1.8 },
-  { quarter: "Q2 '27", normal: null, disrupted: 1.9 },
-  { quarter: "Q3 '27", normal: null, disrupted: 1.9 },
-  { quarter: "Q4 '27", normal: null, disrupted: 2.0 },
+  { quarter: "Q1 '26", normal: 2.1, disrupted: 2.1 },
+  { quarter: "Q2 '26", normal: null, disrupted: 1.8 },
+  { quarter: "Q3 '26", normal: null, disrupted: 1.9 },
+  { quarter: "Q4 '26", normal: null, disrupted: 1.9 },
+  { quarter: "Q1 '27", normal: null, disrupted: 2.0 },
+  { quarter: "Q2 '27", normal: null, disrupted: 2.0 },
+  { quarter: "Q3 '27", normal: null, disrupted: 2.1 },
+  { quarter: "Q4 '27", normal: null, disrupted: 2.1 },
 ];
 
-export const disruptionQuarter = "Q2 '26";
+export const disruptionQuarter = "Q1 '26";
 
 export const timelineEvents: TimelineEvent[] = [
   {
@@ -131,7 +131,7 @@ export const timelineEvents: TimelineEvent[] = [
 ];
 
 export const overallRiskScore = 68;
-export const overallRiskLabel = "Predicted disruption risk · Q3 2026";
+export const overallRiskLabel = "Predicted disruption risk · Q2 2026";
 
 export const riskBars: RiskBarData[] = [
   {

@@ -22,33 +22,28 @@ function ensureOverlap(data: ChartDataPoint[]): ChartDataPoint[] {
     (best, d, i) => (d.historical !== null ? i : best),
     -1,
   );
+
+  if (lastHistIdx < 0) return data;
+
+  if (data[lastHistIdx].predicted !== null) return data;
+
   const firstPredIdx = data.findIndex(
     (d, i) => d.predicted !== null && i > lastHistIdx,
   );
 
-  if (
-    lastHistIdx < 0 ||
-    firstPredIdx < 0
-  ) {
-    return data;
-  }
+  if (firstPredIdx < 0) return data;
 
   const result = [...data];
 
-  if (result[lastHistIdx].predicted === null) {
-    const nextPred = result[firstPredIdx]?.predicted ?? result[lastHistIdx].historical;
-    result[lastHistIdx] = {
-      ...result[lastHistIdx],
-      predicted: nextPred,
-    };
-  }
+  result[lastHistIdx] = {
+    ...result[lastHistIdx],
+    predicted: result[firstPredIdx].predicted,
+  };
 
-  if (result[firstPredIdx].historical === null) {
-    result[firstPredIdx] = {
-      ...result[firstPredIdx],
-      historical: result[lastHistIdx].historical,
-    };
-  }
+  result[firstPredIdx] = {
+    ...result[firstPredIdx],
+    historical: result[lastHistIdx].historical,
+  };
 
   return result;
 }

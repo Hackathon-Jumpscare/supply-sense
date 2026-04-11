@@ -21,7 +21,7 @@ interface DisruptionChartProps {
 const DisruptionChart = ({
   data,
   disruptionQuarter,
-  disruptionLabel = "Predicted disruption (Q3 2026)",
+  disruptionLabel = "Predicted Start of Disruption",
   height = 260,
 }: DisruptionChartProps) => {
   const yDomain = useMemo(() => {
@@ -46,7 +46,7 @@ const DisruptionChart = ({
         </div>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <div className="w-2.5 h-2.5 rounded-full bg-destructive" />
-          Post-disruption
+          Future Predictions
         </div>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <div className="w-2.5 h-0.5 bg-warning rounded-none" />
@@ -131,7 +131,7 @@ const DisruptionChart = ({
             strokeWidth={2.5}
             dot={{ fill: "hsl(var(--destructive))", r: 4 }}
             connectNulls={false}
-            name="Post-disruption"
+            name="Future Predictions"
           />
         </LineChart>
       </ResponsiveContainer>

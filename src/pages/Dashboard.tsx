@@ -32,6 +32,7 @@ const Dashboard = () => {
       <DisruptionChart
         data={data.quarterlyChart.data}
         disruptionQuarter={data.quarterlyChart.disruptionQuarter || ""}
+        disruptionLabel={`Predicted Start of Disruption (${data.quarterlyChart.disruptionQuarter || ""})`}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
