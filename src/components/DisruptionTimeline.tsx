@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { TimelineEvent } from "@/data/mockData";
+import { TimelineEvent } from "@/types/api";
 
 interface DisruptionTimelineProps {
   events: TimelineEvent[];

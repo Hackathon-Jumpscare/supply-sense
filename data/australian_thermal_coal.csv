@@ -1,0 +1,21 @@
+# Title: Australian thermal coal supply chain monitor
+# Subtitle: Historical: Q1 2022 – Q1 2026 · Predicted: Q2 2026 – Q1 2027 · NSW & QLD operations
+
+Quarter,Year,Total_Coal_kt,NSW_Coal_kt,QLD_Coal_kt,Disruption_Event,Source
+Q1 2022,2022,38500,19200,19300,Normal operations,ABS Mining Operations Q1 2022
+Q2 2022,2022,41200,20100,21100,Strong quarter — Asian demand up 8%,ABS Mining Operations Q2 2022
+Q3 2022,2022,36800,18400,18400,Seasonal slowdown — monsoon port delays,ABS Mining Operations Q3 2022
+Q4 2022,2022,44100,22100,22000,Record quarter — Japan and South Korea winter stockpiling,ABS Mining Operations Q4 2022
+Q1 2023,2023,40300,20100,20200,Normal operations,ABS Mining Operations Q1 2023
+Q2 2023,2023,42800,21500,21300,Normal operations,ABS Mining Operations Q2 2023
+Q3 2023,2023,32100,16400,15700,CFMEU 48-hour strike — Hunter Valley mines halted over pay dispute,ABS Mining Operations Q3 2023
+Q4 2023,2023,43500,21800,21700,Normal operations — strike resolved,ABS Mining Operations Q4 2023
+Q1 2024,2024,45600,22800,22800,Record production — strong Asian demand,ABS Mining Operations Q1 2024
+Q2 2024,2024,42100,21100,21000,Normal operations,ABS Mining Operations Q2 2024
+Q3 2024,2024,39800,19900,19900,Normal operations,ABS Mining Operations Q3 2024
+Q4 2024,2024,46200,23100,23100,Normal operations,ABS Mining Operations Q4 2024
+Q1 2025,2025,47100,23500,23600,Normal operations,ABS Mining Operations Q1 2025
+Q2 2025,2025,43900,22000,21900,Normal operations,ABS Mining Operations Q2 2025
+Q3 2025,2025,37800,19200,18600,Newcastle Port Authority issues congestion warning — vessel queue reaches 40 ships; average waiting time 21 days,NSW Port Authority Q3 2025
+Q4 2025,2025,41500,20800,20700,Australian government announces accelerated carbon pricing — coal miners face increased royalties; CFMEU signals industrial action if legislation passes,ABS Mining Operations Q4 2025
+Q1 2026,2026,43200,21600,21600,CFMEU votes for indefinite nationwide coal miners strike from Q2 2026 over carbon pricing and job security; Newcastle port operations at standstill; QLD miners join action — Australian thermal coal exports facing 12-16 week shutdown,Q1 2026 ABS Mining Operations

@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import { QuarterlyDataPoint } from "@/data/mockData";
+import { QuarterlyDataPoint } from "@/types/api";
 
 interface DisruptionChartProps {
   data: QuarterlyDataPoint[];
@@ -21,7 +21,7 @@ interface DisruptionChartProps {
 const DisruptionChart = ({
   data,
   disruptionQuarter,
-  disruptionLabel = "Disruption point (Mar 2024)",
+  disruptionLabel = "Predicted Start of Disruption",
   height = 260,
 }: DisruptionChartProps) => {
   const yDomain = useMemo(() => {
@@ -46,7 +46,7 @@ const DisruptionChart = ({
         </div>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <div className="w-2.5 h-2.5 rounded-full bg-destructive" />
-          Post-disruption
+          Future Predictions
         </div>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <div className="w-2.5 h-0.5 bg-warning rounded-none" />
@@ -82,7 +82,7 @@ const DisruptionChart = ({
             stroke="hsl(var(--muted-foreground))"
             tickFormatter={(v: number) => v.toFixed(1) + " Mt"}
             label={{
-              value: "Alumina production (Mt)",
+              value: "Production (Mt)",
               angle: -90,
               position: "insideLeft",
               fill: "hsl(var(--muted-foreground))",
@@ -98,7 +98,7 @@ const DisruptionChart = ({
               fontSize: 12,
             }}
             formatter={(value: number | null) =>
-              value !== null ? [value.toFixed(1) + " Mt alumina", ""] : ["", ""]
+              value !== null ? [value.toFixed(1) + " Mt", ""] : ["", ""]
             }
           />
           <ReferenceLine
@@ -131,7 +131,7 @@ const DisruptionChart = ({
             strokeWidth={2.5}
             dot={{ fill: "hsl(var(--destructive))", r: 4 }}
             connectNulls={false}
-            name="Post-disruption"
+            name="Future Predictions"
           />
         </LineChart>
       </ResponsiveContainer>

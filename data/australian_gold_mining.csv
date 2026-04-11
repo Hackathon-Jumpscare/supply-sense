@@ -1,0 +1,21 @@
+# Title: Australian gold production monitor
+# Subtitle: Historical: Q1 2022 – Q1 2026 · Predicted: Q2 2026 – Q1 2027 · NSW & Victoria operations
+
+Quarter,Year,Total_Gold_kg,Cadia_kt,Fosterville_kt,Disruption_Event,Source
+Q1 2022,2022,258000,3900,3500,Normal operations,Australian Gold Quarterly Q1 2022
+Q2 2022,2022,271000,4100,3600,Normal operations,Australian Gold Quarterly Q2 2022
+Q3 2022,2022,242000,3700,3300,Seasonal low — grade variability at Cadia,Australian Gold Quarterly Q3 2022
+Q4 2022,2022,278000,4200,3700,Normal operations,Australian Gold Quarterly Q4 2022
+Q1 2023,2023,265000,4000,3550,Normal operations,Australian Gold Quarterly Q1 2023
+Q2 2023,2023,274000,4150,3650,Normal operations,Australian Gold Quarterly Q2 2023
+Q3 2023,2023,256000,3850,3400,Normal operations,Australian Gold Quarterly Q3 2023
+Q4 2023,2023,292000,4450,3850,Record production — Cadia panel cave 2 reaching full capacity,Australian Gold Quarterly Q4 2023
+Q1 2024,2024,281000,4300,3700,Normal operations,Australian Gold Quarterly Q1 2024
+Q2 2024,2024,269000,4100,3550,Normal operations,Australian Gold Quarterly Q2 2024
+Q3 2024,2024,248000,3750,3250,Grade decline at Fosterville — deeper sulphide ore increasing processing costs,Australian Gold Quarterly Q3 2024
+Q4 2024,2024,276000,4200,3650,Normal operations,Australian Gold Quarterly Q4 2024
+Q1 2025,2025,285000,4350,3750,Normal operations — AUD weakness boosting gold sector profitability,Australian Gold Quarterly Q1 2025
+Q2 2025,2025,272000,4150,3600,Normal operations,Australian Gold Quarterly Q2 2025
+Q3 2025,2025,254000,3850,3350,Normal operations,Australian Gold Quarterly Q3 2025
+Q4 2025,2025,238000,3600,3100,NSW mine safety audit flags structural issues at Cadia — underground ventilation system requires major overhaul; Fosterville tailings storage facility approaching capacity — Fosterville advised by regulators to reduce processing rate,Australian Gold Quarterly Q4 2025
+Q1 2026,2026,244000,3700,3200,Cadia underground ventilation remediation begins — partial production halt at Panel Cave 2 expected Q2-Q3 2026; Fosterville TSF expansion approval delayed by EPA — combined Australian gold output at risk of 10-15% decline through H2 2026,Australian Gold Quarterly Q1 2026
