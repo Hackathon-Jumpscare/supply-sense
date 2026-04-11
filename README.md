@@ -1,6 +1,18 @@
-# SupplySense
+<div align="center">
+  <h1>SupplySense</h1>
+</div>
 
-AI-powered supply chain disruption analysis. Upload a CSV of commodity production or logistics data and get a structured risk assessment with interactive dashboards.
+<div align="center">
+  <img src="./public/SupplySense.svg" alt="SupplySense Logo" width="300" height="300">
+</div>
+
+<div align="center">
+  <p>AI-powered supply chain disruption analysis. Upload a CSV of commodity production or logistics data and get a structured risk assessment with interactive dashboards.</p>
+</div>
+
+---
+
+This project was built for the [Visiago Hackathon](https://www.ventureuwa.com.au/event-details/visagiox-venture-uwa-hackathon-1).
 
 ## How it works
 

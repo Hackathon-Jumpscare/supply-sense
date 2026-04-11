@@ -45,7 +45,7 @@ Edit `.env` — you need **at least one** of:
 - **Ollama** (free, local): leave defaults, make sure Ollama is running (`ollama serve`) and a model is pulled (`ollama pull gemma4:e4b`)
 - **OpenAI** (cloud): set `OPENAI_API_KEY` to your API key
 
-Then run the backend:
+### Then run the backend:
 ```
 uvicorn main:app --reload --port 8000
 ```
