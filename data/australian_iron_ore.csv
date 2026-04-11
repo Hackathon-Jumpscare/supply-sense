@@ -1,18 +1,21 @@
+# Title: Australian iron ore export monitor
+# Subtitle: Historical: Q1 2022 – Q1 2026 · Predicted: Q2 2026 – Q1 2027 · Pilbara operations
+
 Quarter,Year,Total_IronOre_kt,Pilbara_kt,SouthAustralia_kt,Disruption_Event,Source
-Q1 2022,2022,220000,205000,15000,Normal operations,Rio Tinto Quarterly Q1 2022
-Q2 2022,2022,225000,210000,15000,Normal operations,Rio Tinto Quarterly Q2 2022
-Q3 2022,2022,215000,200000,15000,Normal operations,Rio Tinto Quarterly Q3 2022
-Q4 2022,2022,230000,215000,15000,Record production — strong Chinese steel demand,Rio Tinto Quarterly Q4 2022
-Q1 2023,2023,225000,210000,15000,Normal operations,Rio Tinto Quarterly Q1 2023
-Q2 2023,2023,220000,205000,15000,Normal operations,Rio Tinto Quarterly Q2 2023
-Q3 2023,2023,210000,195000,15000,Fire at Cape Lambert port loading facility — operations paused 10 days,Rio Tinto Quarterly Q3 2023
-Q4 2023,2023,225000,210000,15000,Normal operations,Rio Tinto Quarterly Q4 2023
-Q1 2024,2024,230000,215000,15000,Normal operations,Rio Tinto Quarterly Q1 2024
-Q2 2024,2024,225000,210000,15000,Normal operations,Rio Tinto Quarterly Q2 2024
-Q3 2024,2024,220000,205000,15000,Normal operations,Rio Tinto Quarterly Q3 2024
-Q4 2024,2024,230000,215000,15000,Normal operations,Rio Tinto Quarterly Q4 2024
-Q1 2025,2025,235000,220000,15000,Record production — Auto Haul railway automation at full capacity across Pilbara,Rio Tinto Quarterly Q1 2025
-Q2 2025,2025,230000,215000,15000,Normal operations,Rio Tinto Quarterly Q2 2025
-Q3 2025,2025,220000,205000,15000,Chinese steel mill output falling — iron ore spot price drops below USD 90/t; BHP and Rio Tinto cut FY2026 guidance by 5Mt combined,Q3 2025
-Q4 2025,2025,215000,200000,15000,Chinese property crisis deepening — Evergrande defaults cascade; Chinese iron ore imports fall 12% YoY; Australian federal government flags potential tax review on mining royalties,Q4 2025
-Q1 2026,2026,210000,195000,15000,China imposes 25% tariff on Australian iron ore in retaliation to WTO dispute; BHP announces review of Pilbara expansion projects; Fortescue flags 10% output cut Q2-Q3 2026; risk of Australian iron ore sector entering structural demand downturn as China accelerates domestic substitution with African supply,Rio Tinto Quarterly Q1 2026
+Q1 2022,2022,198000,183000,15000,Normal operations,Rio Tinto Quarterly Q1 2022
+Q2 2022,2022,221000,206000,15000,Strong quarter — Chinese steel demand up,Rio Tinto Quarterly Q2 2022
+Q3 2022,2022,189000,174000,15000,Seasonal low — maintenance at Dampier port,Rio Tinto Quarterly Q3 2022
+Q4 2022,2022,234000,219000,15000,Record quarter — pre-winter Chinese stockpiling,Rio Tinto Quarterly Q4 2022
+Q1 2023,2023,215000,200000,15000,Normal operations,Rio Tinto Quarterly Q1 2023
+Q2 2023,2023,226000,211000,15000,Normal operations,Rio Tinto Quarterly Q2 2023
+Q3 2023,2023,195000,180000,15000,Fire at Cape Lambert port loading facility — operations paused 10 days,Rio Tinto Quarterly Q3 2023
+Q4 2023,2023,228000,213000,15000,Normal operations — recovery from fire,Rio Tinto Quarterly Q4 2023
+Q1 2024,2024,232000,217000,15000,Normal operations,Rio Tinto Quarterly Q1 2024
+Q2 2024,2024,219000,204000,15000,Normal operations,Rio Tinto Quarterly Q2 2024
+Q3 2024,2024,211000,196000,15000,Normal operations,Rio Tinto Quarterly Q3 2024
+Q4 2024,2024,235000,220000,15000,Record — Auto Haul automation boosts Pilbara throughput,Rio Tinto Quarterly Q4 2024
+Q1 2025,2025,241000,226000,15000,Record production — Auto Haul railway automation at full capacity across Pilbara,Rio Tinto Quarterly Q1 2025
+Q2 2025,2025,234000,219000,15000,Normal operations,Rio Tinto Quarterly Q2 2025
+Q3 2025,2025,208000,193000,15000,Chinese steel mill output falling — iron ore spot price drops below USD 90/t; BHP and Rio Tinto cut FY2026 guidance by 5Mt combined,Q3 2025
+Q4 2025,2025,195000,180000,15000,Chinese property crisis deepening — Evergrande defaults cascade; Chinese iron ore imports fall 12% YoY; Australian federal government flags potential tax review on mining royalties,Q4 2025
+Q1 2026,2026,188000,173000,15000,China imposes 25% tariff on Australian iron ore in retaliation to WTO dispute; BHP announces review of Pilbara expansion projects; Fortescue flags 10% output cut Q2-Q3 2026; risk of Australian iron ore sector entering structural demand downturn as China accelerates domestic substitution with African supply,Rio Tinto Quarterly Q1 2026

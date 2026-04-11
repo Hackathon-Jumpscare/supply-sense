@@ -21,7 +21,7 @@ async def upload_csv(file: UploadFile = File(...)):
         raise HTTPException(status_code=413, detail="File too large (max 5MB)")
 
     try:
-        csv_text, sha = parse_csv(csv_bytes)
+        csv_text, title, subtitle, sha = parse_csv(csv_bytes)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -58,6 +58,8 @@ async def upload_csv(file: UploadFile = File(...)):
     app_state["current_hash"] = sha
     app_state["status"] = "processing"
     app_state["error"] = None
+    app_state["csv_title"] = title
+    app_state["csv_subtitle"] = subtitle
 
     import main
     main._analysis_task = asyncio.create_task(start_analysis(csv_text, sha))

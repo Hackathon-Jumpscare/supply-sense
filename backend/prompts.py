@@ -81,10 +81,17 @@ IMPORTANT RULES:
 - Include 3+ timeline events. Date format must be human-readable like "April 2026", "June 2026 (predicted)" — NOT ISO dates like "2026-04-01". Use quarter labels like "Q2 2026" if you prefer."""
 
 
-def build_dashboard_prompt(csv_text: str, scenario: dict) -> str:
+def build_dashboard_prompt(csv_text: str, scenario: dict, csv_title: str = "", csv_subtitle: str = "") -> str:
     signals = ", ".join(scenario["keySignals"])
+    title_hint = ""
+    if csv_title or csv_subtitle:
+        title_hint = f"""
+IMPORTANT — Use these EXACT values for title and subtitle (do NOT invent your own):
+- title: "{csv_title}"
+- subtitle: "{csv_subtitle}"
+"""
     return f"""Generate dashboard data for this supply chain disruption forecast.
-
+{title_hint}
 Disruption scenario:
 - Type: {scenario['disruptionType']}
 - Quarter: {scenario['disruptionQuarter']}

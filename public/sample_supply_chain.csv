@@ -1,3 +1,5 @@
+# Title: Rio Tinto — alumina export monitor
+# Subtitle: Historical: Q1 2022 – Q1 2026 · Predicted: Q2 2026 – Q1 2027 · Queensland operations
 
 Quarter,Year,Total_Alumina_kt,QLD_Alumina_kt,Yarwun_kt,Disruption_Event,Source
 Q1 2022,2022,1800,650,680,Normal operations,SEC 6-K Q1 2022 filing
@@ -17,4 +19,3 @@ Q2 2025,2025,2000,725,745,Normal operations — above-average rainfall continues
 Q3 2025,2025,1900,680,700,Above-average rainfall — minor flooding in Gladstone region,SEC 6-K Q3 2025 filing
 Q4 2025,2025,2000,710,740,Consecutive flooding events — Gladstone rail corridor at elevated risk,SEC 6-K Q4 2025 filing
 Q1 2026,2026,2100,750,780,La Niña watch issued — Bureau of Meteorology forecasts severe cyclone season for central QLD through Q3 2026,SEC 6-K Q1 2026 filing
-
