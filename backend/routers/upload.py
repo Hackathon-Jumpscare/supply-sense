@@ -1,9 +1,12 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
+import logging
 
 from config import MAX_UPLOAD_SIZE
 from csv_loader import parse_csv
 from cache import get_cached
 from models import UploadResponse
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -24,11 +27,25 @@ async def upload_csv(file: UploadFile = File(...)):
 
     cached = get_cached(sha)
     if cached:
+        logger.info(
+            "Cache HIT for hash %s — skipping LLM calls, serving cached analysis",
+            sha[:12],
+        )
+        from main import app_state
+        app_state["dashboard_data"] = cached
+        app_state["status"] = "ready"
+        app_state["source"] = "cache"
+        app_state["current_hash"] = sha
         return UploadResponse(
             status="cached",
             hash=sha,
             message="Using cached analysis",
         )
+
+    logger.info(
+        "Cache MISS for hash %s — starting LLM analysis",
+        sha[:12],
+    )
 
     # Trigger background analysis — imported here to avoid circular import
     from main import app_state, start_analysis, _analysis_task
