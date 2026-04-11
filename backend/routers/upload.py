@@ -1,0 +1,49 @@
+import json
+
+from fastapi import APIRouter, UploadFile, File, HTTPException
+
+from config import MAX_UPLOAD_SIZE
+from csv_loader import parse_csv
+from cache import get_cached
+from models import UploadResponse
+
+router = APIRouter()
+
+
+@router.post("/upload", response_model=UploadResponse)
+async def upload_csv(file: UploadFile = File(...)):
+    if not file.filename or not file.filename.endswith(".csv"):
+        raise HTTPException(status_code=400, detail="Only CSV files are accepted")
+
+    csv_bytes = await file.read()
+    if len(csv_bytes) > MAX_UPLOAD_SIZE:
+        raise HTTPException(status_code=413, detail="File too large (max 5MB)")
+
+    try:
+        csv_text, sha = parse_csv(csv_bytes)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    cached = get_cached(sha)
+    if cached:
+        return UploadResponse(
+            status="cached",
+            hash=sha,
+            message="Using cached analysis",
+        )
+
+    # Trigger background analysis — imported here to avoid circular import
+    from main import app_state, start_analysis
+
+    app_state["current_hash"] = sha
+    app_state["status"] = "processing"
+    app_state["error"] = None
+
+    import asyncio
+    asyncio.create_task(start_analysis(csv_text, sha))
+
+    return UploadResponse(
+        status="processing",
+        hash=sha,
+        message="Analysis started",
+    )
