@@ -28,41 +28,41 @@ const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
       )}
       <ResponsiveContainer width="100%" height={height}>
         <LineChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(217 33% 17%)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(0 0% 18%)" />
           <XAxis
             dataKey="date"
-            stroke="hsl(215 20% 55%)"
-            tick={{ fill: "hsl(215 20% 55%)", fontSize: 12 }}
+            stroke="hsl(218 11% 65%)"
+            tick={{ fill: "hsl(218 11% 65%)", fontSize: 12 }}
           />
           <YAxis
-            stroke="hsl(215 20% 55%)"
-            tick={{ fill: "hsl(215 20% 55%)", fontSize: 12 }}
+            stroke="hsl(218 11% 65%)"
+            tick={{ fill: "hsl(218 11% 65%)", fontSize: 12 }}
             label={{
               value: "Volume (kt)",
               angle: -90,
               position: "insideLeft",
-              fill: "hsl(215 20% 55%)",
+              fill: "hsl(218 11% 65%)",
               fontSize: 12,
             }}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "hsl(217 33% 8%)",
-              border: "1px solid hsl(217 33% 17%)",
+              backgroundColor: "hsl(0 0% 11%)",
+              border: "1px solid hsl(0 0% 18%)",
               borderRadius: "8px",
-              color: "hsl(210 40% 98%)",
+              color: "hsl(0 0% 93%)",
             }}
           />
           <Legend />
           {todayLabel && (
             <ReferenceLine
               x={todayLabel}
-              stroke="hsl(215 20% 55%)"
+              stroke="hsl(218 11% 65%)"
               strokeDasharray="4 4"
               label={{
                 value: "Today",
                 position: "top",
-                fill: "hsl(215 20% 55%)",
+                fill: "hsl(218 11% 65%)",
                 fontSize: 12,
               }}
             />
@@ -70,9 +70,9 @@ const ExportChart = ({ data, height = 350, title }: ExportChartProps) => {
           <Line
             type="monotone"
             dataKey="historical"
-            stroke="hsl(142 71% 45%)"
+            stroke="hsl(156 65% 53%)"
             strokeWidth={2.5}
-            dot={{ fill: "hsl(142 71% 45%)", r: 3 }}
+            dot={{ fill: "hsl(156 65% 53%)", r: 3 }}
             name="Historical"
             connectNulls={false}
           />
