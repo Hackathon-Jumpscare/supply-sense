@@ -1,8 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Satellite, Ship, BarChart3, CloudLightning, Factory, CheckCircle2, Globe } from "lucide-react";
-import { alerts } from "@/data/mockData";
 import ExportChart from "@/components/ExportChart";
-import { Button } from "@/components/ui/button";
+import LoadingSkeleton from "@/components/LoadingSkeleton";
+import ErrorBanner from "@/components/ErrorBanner";
+import { useAlert } from "@/hooks/useApi";
 
 const iconMap: Record<string, React.ReactNode> = {
   satellite: <Satellite className="w-5 h-5 text-primary" />,
@@ -20,22 +21,15 @@ const urgencyColor: Record<string, string> = {
 
 const AlertDetails = () => {
   const { alertId } = useParams<{ alertId: string }>();
-  const alert = alerts.find((a) => a.id === alertId);
+  const { data: alert, isLoading, isError, error, refetch } = useAlert(alertId || "");
 
-  if (!alert) {
+  if (isLoading) return <LoadingSkeleton />;
+  if (isError || !alert) {
     return (
-      <div className="max-w-7xl mx-auto px-6 py-16 text-center">
-        <h1 className="text-2xl font-bold text-foreground mb-4">Alert Not Found</h1>
-        <p className="text-muted-foreground mb-6">
-          No alert found with ID "{alertId}".
-        </p>
-        <Link to="/">
-          <Button>
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Dashboard
-          </Button>
-        </Link>
-      </div>
+      <ErrorBanner
+        message={error?.message || `No alert found with ID "${alertId}"`}
+        onRetry={() => refetch()}
+      />
     );
   }
 
@@ -45,7 +39,7 @@ const AlertDetails = () => {
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 space-y-6">
       <Link
-        to="/"
+        to="/dashboard"
         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
       >
         <ArrowLeft className="w-4 h-4" />
@@ -116,7 +110,7 @@ const AlertDetails = () => {
                       {action.priority}. {action.title}
                     </span>
                     <span
-                      className={`text-xs font-mono px-2 py-0.5 rounded border ${urgencyColor[action.urgency]}`}
+                      className={`text-xs font-mono px-2 py-0.5 rounded border ${urgencyColor[action.urgency] || ""}`}
                     >
                       {action.urgency}
                     </span>
