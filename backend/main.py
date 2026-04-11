@@ -96,6 +96,10 @@ async def start_analysis(csv_text: str, csv_hash: str) -> None:
         logger.info("Analysis complete (source=%s, hash=%s)", source, csv_hash[:12])
 
     except Exception as e:
+        # Save raw LLM output for debugging
+        debug_path = Path(CACHE_DIR) / "_last_llm_output.txt"
+        debug_path.write_text(text, encoding="utf-8")
+        logger.error("Raw LLM output saved to %s", debug_path)
         logger.exception("Analysis failed")
         app_state["status"] = "error"
         app_state["error"] = str(e)
