@@ -1,11 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, QueryClient } from "@tanstack/react-query";
 import { fetchDashboard, fetchAlerts, fetchAlert } from "@/lib/api";
 
 export function useDashboard() {
   return useQuery({
     queryKey: ["dashboard"],
     queryFn: fetchDashboard,
-    staleTime: 5 * 60 * 1000,
     retry: 1,
   });
 }
@@ -15,7 +14,6 @@ export function useAlerts() {
     queryKey: ["alerts"],
     queryFn: fetchAlerts,
     select: (data) => data.alerts,
-    staleTime: 5 * 60 * 1000,
   });
 }
 
@@ -24,7 +22,17 @@ export function useAlert(alertId: string) {
     queryKey: ["alert", alertId],
     queryFn: () => fetchAlert(alertId),
     enabled: !!alertId,
-    staleTime: 5 * 60 * 1000,
-    retry: 1,
   });
+}
+
+let _queryClient: QueryClient | null = null;
+
+export function setQueryClient(client: QueryClient) {
+  _queryClient = client;
+}
+
+export function invalidateDashboardQueries() {
+  if (!_queryClient) return;
+  _queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+  _queryClient.invalidateQueries({ queryKey: ["alerts"] });
 }

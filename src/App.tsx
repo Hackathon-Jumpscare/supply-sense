@@ -8,8 +8,10 @@ import UploadPage from "@/pages/UploadPage";
 import Dashboard from "@/pages/Dashboard";
 import AlertDetails from "@/pages/AlertDetails";
 import NotFound from "./pages/NotFound.tsx";
+import { setQueryClient } from "@/hooks/useApi";
 
 const queryClient = new QueryClient();
+setQueryClient(queryClient);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

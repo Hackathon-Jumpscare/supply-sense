@@ -82,7 +82,7 @@ const DisruptionChart = ({
             stroke="hsl(var(--muted-foreground))"
             tickFormatter={(v: number) => v.toFixed(1) + " Mt"}
             label={{
-              value: "Alumina production (Mt)",
+              value: "Production (Mt)",
               angle: -90,
               position: "insideLeft",
               fill: "hsl(var(--muted-foreground))",
@@ -98,7 +98,7 @@ const DisruptionChart = ({
               fontSize: 12,
             }}
             formatter={(value: number | null) =>
-              value !== null ? [value.toFixed(1) + " Mt alumina", ""] : ["", ""]
+              value !== null ? [value.toFixed(1) + " Mt", ""] : ["", ""]
             }
           />
           <ReferenceLine

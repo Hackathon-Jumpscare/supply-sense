@@ -33,6 +33,18 @@ def save_cache(hash_key: str, data: dict) -> None:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
+def clear_other_caches(keep_hash: str) -> int:
+    """Delete all cache files except the one matching keep_hash. Returns number deleted."""
+    _ensure_cache_dir()
+    keep_path = _cache_path(keep_hash)
+    deleted = 0
+    for p in Path(CACHE_DIR).glob("analysis_*.json"):
+        if p.resolve() != Path(keep_path).resolve():
+            p.unlink(missing_ok=True)
+            deleted += 1
+    return deleted
+
+
 def get_latest_cache() -> dict | None:
     """Return the most recently modified cached analysis."""
     _ensure_cache_dir()

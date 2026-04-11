@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CloudUpload, FileText, Loader2 } from "lucide-react";
 import { uploadCsv, fetchStatus } from "@/lib/api";
+import { invalidateDashboardQueries } from "@/hooks/useApi";
 
 const UploadPage = () => {
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ const UploadPage = () => {
         const status = await fetchStatus();
         if (status.status === "ready") {
           stopPolling();
+          invalidateDashboardQueries();
           navigate("/dashboard", { replace: true });
         } else if (status.status === "error") {
           stopPolling();
@@ -47,6 +49,7 @@ const UploadPage = () => {
       try {
         const result = await uploadCsv(selectedFile);
         if (result.status === "cached") {
+          invalidateDashboardQueries();
           navigate("/dashboard", { replace: true });
         } else {
           setProcessing(true);
