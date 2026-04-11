@@ -1,4 +1,5 @@
 - refine export graph
+- remove data folder (unnecessary) or can put the other CSV there
 - make / as default page not /dashboard
 - add proper log when cache founds and skipping llm calls for this
 - make more csv examples for other resources like gold/coal/fuel
