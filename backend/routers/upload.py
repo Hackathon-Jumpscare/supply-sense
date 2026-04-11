@@ -31,14 +31,15 @@ async def upload_csv(file: UploadFile = File(...)):
         )
 
     # Trigger background analysis — imported here to avoid circular import
-    from main import app_state, start_analysis
+    from main import app_state, start_analysis, _analysis_task
+    import asyncio
 
     app_state["current_hash"] = sha
     app_state["status"] = "processing"
     app_state["error"] = None
 
-    import asyncio
-    asyncio.create_task(start_analysis(csv_text, sha))
+    import main
+    main._analysis_task = asyncio.create_task(start_analysis(csv_text, sha))
 
     return UploadResponse(
         status="processing",

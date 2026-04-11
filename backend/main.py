@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 from contextlib import asynccontextmanager
@@ -27,6 +28,9 @@ app_state: dict = {
 # Ensure directories exist
 Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
 Path(CACHE_DIR).mkdir(parents=True, exist_ok=True)
+
+# Track the current analysis task so we can cancel it on shutdown
+_analysis_task: asyncio.Task | None = None
 
 
 def _repair_json(text: str) -> dict:
@@ -95,6 +99,9 @@ async def start_analysis(csv_text: str, csv_hash: str) -> None:
         app_state["error"] = None
         logger.info("Analysis complete (source=%s, hash=%s)", source, csv_hash[:12])
 
+    except asyncio.CancelledError:
+        logger.info("Analysis cancelled (server shutting down)")
+        raise
     except Exception as e:
         # Save raw LLM output for debugging
         debug_path = Path(CACHE_DIR) / "_last_llm_output.txt"
@@ -123,9 +130,15 @@ async def lifespan(app: FastAPI):
         # We don't know the hash from cache content alone — that's fine
         logger.info("Loaded cached dashboard data on startup")
     yield
-
-
-app = FastAPI(title="SupplySense API", lifespan=lifespan)
+    # Cancel any in-flight analysis on shutdown
+    global _analysis_task
+    if _analysis_task and not _analysis_task.done():
+        _analysis_task.cancel()
+        try:
+            await _analysis_task
+        except asyncio.CancelledError:
+            pass
+        logger.info("Cancelled in-flight analysis") = FastAPI(title="SupplySense API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
