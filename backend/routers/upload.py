@@ -1,5 +1,3 @@
-import json
-
 from fastapi import APIRouter, UploadFile, File, HTTPException
 
 from config import MAX_UPLOAD_SIZE
