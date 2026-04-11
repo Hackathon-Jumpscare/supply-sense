@@ -29,6 +29,30 @@ Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
 Path(CACHE_DIR).mkdir(parents=True, exist_ok=True)
 
 
+def _repair_json(text: str) -> dict:
+    """Attempt to fix common LLM JSON output issues."""
+    import re
+
+    # Remove any text before the first { or after the last }
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and start < end:
+        text = text[start : end + 1]
+
+    # Fix trailing commas before } or ]
+    text = re.sub(r",\s*([}\]])", r"\1", text)
+
+    # Fix single quotes to double quotes
+    text = text.replace("'", '"')
+
+    # Try again
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        logger.error("JSON repair failed at char %d: %s", e.pos, e.msg)
+        raise
+
+
 async def start_analysis(csv_text: str, csv_hash: str) -> None:
     """Run LLM analysis in the background, update state when done."""
     from prompts import SYSTEM_PROMPT, build_user_prompt
@@ -51,7 +75,12 @@ async def start_analysis(csv_text: str, csv_hash: str) -> None:
             text = text[:-3]
         text = text.strip()
 
-        data = json.loads(text)
+        # Try direct parse first, then repair
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            logger.warning("LLM returned invalid JSON, attempting repair")
+            data = _repair_json(text)
 
         # Validate with Pydantic
         validated = DashboardResponse(**data)
