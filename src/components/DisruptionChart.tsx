@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import { QuarterlyDataPoint } from "@/data/mockData";
+import { QuarterlyDataPoint } from "@/types/api";
 
 interface DisruptionChartProps {
   data: QuarterlyDataPoint[];

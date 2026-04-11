@@ -1,4 +1,4 @@
-import { MetricCardData } from "@/data/mockData";
+import { MetricCardData } from "@/types/api";
 
 type MetricCardProps = MetricCardData;
 

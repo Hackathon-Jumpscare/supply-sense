@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { RiskBarData, ActionItemData } from "@/data/mockData";
+import { RiskBarData, ActionItemData } from "@/types/api";
 
 interface RiskAssessmentProps {
   overallScore: number;

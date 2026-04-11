@@ -10,7 +10,7 @@ import {
   ReferenceLine,
   Legend,
 } from "recharts";
-import { ChartDataPoint } from "@/data/mockData";
+import { ChartDataPoint } from "@/types/api";
 
 interface ExportChartProps {
   data: ChartDataPoint[];
