@@ -1,0 +1,20 @@
+
+Quarter,Year,Total_Alumina_kt,QLD_Alumina_kt,Yarwun_kt,Disruption_Event,Source
+Q1 2022,2022,1800,650,680,Normal operations,SEC 6-K Q1 2022 filing
+Q2 2022,2022,1800,660,670,Normal operations,SEC 6-K Q2 2022 filing
+Q3 2022,2022,1700,620,640,Normal operations,SEC 6-K Q3 2022 filing
+Q4 2022,2022,1900,680,710,Normal operations,SEC 6-K Q4 2022 filing
+Q1 2023,2023,1900,690,700,Normal operations,SEC 6-K Q1 2023 filing
+Q2 2023,2023,1900,685,705,Normal operations,SEC 6-K Q2 2023 filing
+Q3 2023,2023,1800,650,670,Normal operations,SEC 6-K Q3 2023 filing
+Q4 2023,2023,1900,680,710,Normal operations,SEC 6-K Q4 2023 filing
+Q1 2024,2024,2000,720,750,Normal operations — QLD gas pipeline fire March 2024,SEC 6-K Q1 2024 filing
+Q2 2024,2024,1700,620,620,Reduced output — QLD gas pipeline fire recovery,SEC 6-K Q2 2024 filing
+Q3 2024,2024,1800,660,650,Partial recovery — pipeline repairs ongoing,SEC 6-K Q3 2024 filing
+Q4 2024,2024,1900,690,710,Full recovery — operations restored,SEC 6-K Q4 2024 filing
+Q1 2025,2025,2000,720,750,Normal operations — wet season heavier than usual,SEC 6-K Q1 2025 filing
+Q2 2025,2025,2000,725,745,Normal operations — above-average rainfall continues,SEC 6-K Q2 2025 filing
+Q3 2025,2025,1900,680,700,Above-average rainfall — minor flooding in Gladstone region,SEC 6-K Q3 2025 filing
+Q4 2025,2025,2000,710,740,Consecutive flooding events — Gladstone rail corridor at elevated risk,SEC 6-K Q4 2025 filing
+Q1 2026,2026,2100,750,780,La Niña watch issued — Bureau of Meteorology forecasts severe cyclone season for central QLD through Q3 2026,SEC 6-K Q1 2026 filing
+

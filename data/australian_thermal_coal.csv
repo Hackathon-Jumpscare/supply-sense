@@ -1,0 +1,18 @@
+Quarter,Year,Total_Coal_kt,NSW_Coal_kt,QLD_Coal_kt,Disruption_Event,Source
+Q1 2022,2022,45000,22000,23000,Normal operations,ABS Mining Operations Q1 2022
+Q2 2022,2022,46000,22500,23500,Normal operations,ABS Mining Operations Q2 2022
+Q3 2022,2022,44000,21000,23000,Normal operations,ABS Mining Operations Q3 2022
+Q4 2022,2022,47000,23000,24000,Normal operations,ABS Mining Operations Q4 2022
+Q1 2023,2023,46000,22500,23500,Normal operations,ABS Mining Operations Q1 2023
+Q2 2023,2023,45000,22000,23000,Normal operations,ABS Mining Operations Q2 2023
+Q3 2023,2023,43000,20500,22500,CFMEU 48-hour strike — Hunter Valley mines halted over pay dispute,ABS Mining Operations Q3 2023
+Q4 2023,2023,47000,23000,24000,Normal operations,ABS Mining Operations Q4 2023
+Q1 2024,2024,48000,23500,24500,Record production — strong Asian demand,ABS Mining Operations Q1 2024
+Q2 2024,2024,46000,22500,23500,Normal operations,ABS Mining Operations Q2 2024
+Q3 2024,2024,45000,22000,23000,Normal operations,ABS Mining Operations Q3 2024
+Q4 2024,2024,47000,23000,24000,Normal operations,ABS Mining Operations Q4 2024
+Q1 2025,2025,48000,23500,24500,Normal operations,ABS Mining Operations Q1 2025
+Q2 2025,2025,47000,23000,24000,Normal operations,ABS Mining Operations Q2 2025
+Q3 2025,2025,44000,21000,23000,Newcastle Port Authority issues congestion warning — vessel queue reaches 40 ships; average waiting time 21 days,NSW Port Authority Q3 2025
+Q4 2025,2025,45000,22000,23500,Australian government announces accelerated carbon pricing — coal miners face increased royalties; CFMEU signals industrial action if legislation passes,ABS Mining Operations Q4 2025
+Q1 2026,2026,46000,22500,23500,CFMEU votes for indefinite nationwide coal miners strike from Q2 2026 over carbon pricing and job security; Newcastle port operations at standstill; QLD miners join action — Australian thermal coal exports facing 12-16 week shutdown,Q1 2026 ABS Mining Operations
