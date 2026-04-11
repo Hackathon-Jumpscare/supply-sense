@@ -1,9 +1,0 @@
-- refine export graph
-- remove data folder (unnecessary) or can put the other CSV there
-- make / as default page not /dashboard
-- add proper log when cache founds and skipping llm calls for this
-- make more csv examples for other resources like gold/coal/fuel
-- update readme show backend should be run first before frontend
-- in readme show how to switch csv
-- do proper branch review with claude
-- tell others to use openai api

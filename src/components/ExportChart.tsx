@@ -33,6 +33,10 @@ function ensureOverlap(data: ChartDataPoint[]): ChartDataPoint[] {
 
   if (firstPredIdx < 0) return data;
 
+  console.warn(
+    `[ExportChart] LLM data missing overlap bridge between historical and predicted lines at index ${lastHistIdx}→${firstPredIdx}. Auto-fixing.`,
+  );
+
   const result = [...data];
 
   result[lastHistIdx] = {

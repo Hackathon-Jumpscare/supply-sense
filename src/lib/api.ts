@@ -57,7 +57,7 @@ export async function fetchStatus(): Promise<StatusResponse> {
   return res.json();
 }
 
-export async function fetchDashboard(): Promise<DashboardResponse> {
+export async function fetchDashboard(): Promise<DashboardResponse & { _usingFallback?: boolean }> {
   try {
     const res = await fetch("/api/dashboard");
     if (!res.ok) {
@@ -68,11 +68,11 @@ export async function fetchDashboard(): Promise<DashboardResponse> {
       return await res.json();
     } catch (jsonError) {
       logFallback("/api/dashboard", jsonError);
-      return getFallbackDashboardData();
+      return { ...getFallbackDashboardData(), _usingFallback: true };
     }
   } catch (fetchError) {
     logFallback("/api/dashboard", fetchError);
-    return getFallbackDashboardData();
+    return { ...getFallbackDashboardData(), _usingFallback: true };
   }
 }
 

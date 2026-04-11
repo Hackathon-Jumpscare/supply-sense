@@ -29,8 +29,16 @@ app_state: dict = {
 Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
 Path(CACHE_DIR).mkdir(parents=True, exist_ok=True)
 
+# Lock to prevent concurrent uploads from clobbering analysis state
+_analysis_lock = asyncio.Lock()
 # Track the current analysis task so we can cancel it on shutdown
 _analysis_task: asyncio.Task | None = None
+
+
+def set_analysis_task(task: asyncio.Task | None) -> None:
+    """Set the analysis task — used by routers to register background work."""
+    global _analysis_task
+    _analysis_task = task
 
 
 def _repair_json(text: str) -> dict:
@@ -43,7 +51,10 @@ def _repair_json(text: str) -> dict:
         text = text[start : end + 1]
 
     text = re.sub(r",\s*([}\]])", r"\1", text)
-    text = text.replace("'", '"')
+    # Only replace single quotes that wrap JSON keys/values, not apostrophes
+    # inside strings (e.g. quarter labels like "Q2 '26").
+    text = re.sub(r"(?<=[{[,]\s*)'([^']*)'(?=\s*:)", r'"\1"', text)  # keys: 'key':
+    text = re.sub(r"(?<=:\s*)'([^']*)'(?=\s*[,}])", r'"\1"', text)  # values: 'str',
 
     try:
         return json.loads(text)

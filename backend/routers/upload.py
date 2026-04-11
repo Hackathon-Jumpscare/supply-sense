@@ -25,13 +25,15 @@ async def upload_csv(file: UploadFile = File(...)):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+    # Import here to avoid circular import
+    from main import app_state, start_analysis, set_analysis_task, _analysis_lock
+
     cached = get_cached(sha)
     if cached:
         logger.info(
             "Cache HIT for hash %s — skipping LLM calls, serving cached analysis",
             sha[:12],
         )
-        from main import app_state
         app_state["dashboard_data"] = cached
         app_state["status"] = "ready"
         app_state["source"] = "cache"
@@ -51,21 +53,24 @@ async def upload_csv(file: UploadFile = File(...)):
     if deleted:
         logger.info("Cleared %d stale cache file(s) from previous analyses", deleted)
 
-    # Trigger background analysis — imported here to avoid circular import
-    from main import app_state, start_analysis, _analysis_task
-    import asyncio
+    # Acquire lock to prevent concurrent uploads from racing
+    if _analysis_lock.locked():
+        raise HTTPException(status_code=409, detail="Analysis already in progress — please wait for it to finish")
 
-    app_state["current_hash"] = sha
-    app_state["status"] = "processing"
-    app_state["error"] = None
-    app_state["csv_title"] = title
-    app_state["csv_subtitle"] = subtitle
+    async with _analysis_lock:
+        import asyncio
 
-    import main
-    main._analysis_task = asyncio.create_task(start_analysis(csv_text, sha))
+        app_state["current_hash"] = sha
+        app_state["status"] = "processing"
+        app_state["error"] = None
+        app_state["csv_title"] = title
+        app_state["csv_subtitle"] = subtitle
 
-    return UploadResponse(
-        status="processing",
-        hash=sha,
-        message="Analysis started",
-    )
+        task = asyncio.create_task(start_analysis(csv_text, sha))
+        set_analysis_task(task)
+
+        return UploadResponse(
+            status="processing",
+            hash=sha,
+            message="Analysis started",
+        )

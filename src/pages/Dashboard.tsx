@@ -1,4 +1,4 @@
-import { Activity } from "lucide-react";
+import { Activity, Database } from "lucide-react";
 import MetricCard from "@/components/MetricCard";
 import DisruptionChart from "@/components/DisruptionChart";
 import DisruptionTimeline from "@/components/DisruptionTimeline";
@@ -13,8 +13,16 @@ const Dashboard = () => {
   if (isLoading) return <LoadingSkeleton />;
   if (isError || !data) return <ErrorBanner message={error?.message || "No dashboard data available"} onRetry={() => refetch()} />;
 
+  const usingFallback = "_usingFallback" in data && data._usingFallback;
+
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 space-y-5">
+      {usingFallback && (
+        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/50 border border-border rounded-md px-3 py-2">
+          <Database className="w-3.5 h-3.5 shrink-0" />
+          Showing static data — the backend is unavailable. Upload a CSV on the home page to see AI-generated analysis.
+        </div>
+      )}
       <div>
         <h1 className="text-xl font-semibold text-foreground flex items-center gap-2">
           <Activity className="w-5 h-5 text-primary" />

@@ -11,6 +11,7 @@ const UploadPage = () => {
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const mountedRef = useRef(true);
 
   const stopPolling = useCallback(() => {
     if (pollingRef.current) {
@@ -20,13 +21,19 @@ const UploadPage = () => {
   }, []);
 
   useEffect(() => {
-    return () => stopPolling();
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      stopPolling();
+    };
   }, [stopPolling]);
 
   const pollStatus = useCallback(() => {
     pollingRef.current = setInterval(async () => {
+      if (!mountedRef.current) return;
       try {
         const status = await fetchStatus();
+        if (!mountedRef.current) return;
         if (status.status === "ready") {
           stopPolling();
           invalidateDashboardQueries();
