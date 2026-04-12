@@ -5,7 +5,7 @@ Prerequisites: [Node.js](https://nodejs.org) (or [Bun](https://bun.sh))
 
 ## Frontend (React + Vite)
 
-Open a **second terminal**, then:
+Open a **terminal**, then:
 
 ```bash
 npm install
