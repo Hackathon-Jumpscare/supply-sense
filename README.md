@@ -33,4 +33,3 @@ The frontend (React + Vite) and backend (FastAPI + Python) run separately — se
 | | |
 |---|---|
 | **Frontend** | React 18, TypeScript, Vite, TanStack Query, Recharts, Shadcn UI, Tailwind CSS |
-| **Backend** | Python, FastAPI, httpx, Ollama / OpenAI |
